@@ -1,11 +1,6 @@
 name: Scapy unit tests
 
-on:
-  push:
-    branches: [master]
-  pull_request:
-    # The branches below must be a subset of the branches above
-    branches: [master]
+on: push
 
 # https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/control-the-concurrency-of-workflows-and-jobs
 concurrency:
@@ -18,7 +13,7 @@ permissions:
 jobs:
   health:
     name: Code health check
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout Scapy
         uses: actions/checkout@v4
@@ -53,7 +48,7 @@ jobs:
         run: tox -e docs
   spdx:
     name: Check SPDX identifiers
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout Scapy
         uses: actions/checkout@v4
@@ -61,7 +56,7 @@ jobs:
         run: bash scapy/tools/check_spdx.sh
   mypy:
     name: Type hints check
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout Scapy
         uses: actions/checkout@v4
@@ -82,7 +77,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
+        os: [ubuntu-24.04]
         python: ["3.8", "3.9", "3.10", "3.11", "3.12"]
         mode: [non_root]
         installmode: ['']
@@ -95,17 +90,17 @@ jobs:
             mode: non_root
             flags: " -K scanner"
           # Linux root tests on last version
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             python: "3.13"
             mode: root
             flags: " -K scanner"
           # PyPy tests: root only
-          - os: ubuntu-latest
-            python: "pypy3.9"
+          - os: ubuntu-24.04
+            python: "pypy3.10"
             mode: root
             flags: " -K scanner"
           # Libpcap test
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             python: "3.13"
             mode: root
             installmode: 'libpcap'
@@ -121,10 +116,14 @@ jobs:
             mode: root
             flags: " -K scanner"
           # Scanner tests
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             python: "3.13"
             mode: root
             allow-failure: 'true'
+            flags: " -k scanner"
+          - os: ubuntu-24.04
+            python: "pypy3.10"
+            mode: root
             flags: " -k scanner"
           - os: macos-14
             python: "3.13"
@@ -170,7 +169,7 @@ jobs:
 
   cryptography:
     name: pyca/cryptography test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
@@ -190,7 +189,7 @@ jobs:
   # CODE-QL
   analyze:
     name: CodeQL analysis
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       security-events: write
     steps:
